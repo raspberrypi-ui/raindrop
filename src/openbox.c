@@ -86,7 +86,7 @@ void load_openbox_config (void)
     gboolean inter;
     float f;
 
-    char *loc = g_strdup (setlocale (LC_NUMERIC, ""));
+    char *loc = g_strdup (setlocale (LC_NUMERIC, NULL));
     setlocale (LC_NUMERIC, "C");
 
     mon = -1;
@@ -176,7 +176,7 @@ static void write_dispsetup (const char *infile)
     int m;
     FILE *fp;
 
-    char *loc = g_strdup (setlocale (LC_NUMERIC, ""));
+    char *loc = g_strdup (setlocale (LC_NUMERIC, NULL));
     setlocale (LC_NUMERIC, "C");
 
     cmd = g_strdup ("xrandr");
@@ -264,21 +264,18 @@ void load_openbox_touchscreens (void)
     char *cmd;
     float matrix[6];
 
-    char *loc = g_strdup (setlocale (LC_NUMERIC, ""));
-    setlocale (LC_NUMERIC, "C");
-
     // get the screen size
     fp = popen ("xrandr | grep current  | cut -d \" \" -f 8,10", "r");
-    if (fp)
+    if (!fp) return;
+    if (fscanf (fp, "%d %d,", &sw, &sh) != 2)
     {
-        if (fscanf (fp, "%d %d,", &sw, &sh) != 2)
-        {
-            sw = -1;
-            sh = -1;
-        }
         pclose (fp);
+        return;
     }
-    if (sw == -1 || sh == -1) return;
+    pclose (fp);
+
+    char *loc = g_strdup (setlocale (LC_NUMERIC, NULL));
+    setlocale (LC_NUMERIC, "C");
 
     // get the coord transform matrix for each touch device and calculate coords of touch device
     ts = touchscreens;

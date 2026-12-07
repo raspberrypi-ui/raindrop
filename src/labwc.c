@@ -105,7 +105,7 @@ void load_labwc_config (void)
     int mon, w, h, i;
     float f;
 
-    char *loc = g_strdup (setlocale (LC_NUMERIC, ""));
+    char *loc = g_strdup (setlocale (LC_NUMERIC, NULL));
     setlocale (LC_NUMERIC, "C");
 
     mon = -1;
@@ -244,7 +244,7 @@ static int write_config (FILE *fp)
 {
     int m, nmons = 0;
 
-    char *loc = g_strdup (setlocale (LC_NUMERIC, ""));
+    char *loc = g_strdup (setlocale (LC_NUMERIC, NULL));
     setlocale (LC_NUMERIC, "C");
 
     fprintf (fp, "profile {\n");
