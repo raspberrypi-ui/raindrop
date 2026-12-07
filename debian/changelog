@@ -1,3 +1,9 @@
+raindrop (1.25) trixie; urgency=medium
+
+  ! Fix for incorrect decimal handling in some locales 
+
+ -- Simon Long <simon@raspberrypi.com>  Mon, 07 Dec 2026 12:49:49 +0000
+
 raindrop (1.24) trixie; urgency=medium
 
   * Update system files at end of confirm dialog, not at close
